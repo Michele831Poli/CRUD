@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callejeros de la Calle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', sans-serif; background: #faf6f1; color: #2a1a08; }
+
+    /* NAV */
+    nav {
+      background: #fff;
+      border-bottom: 2px solid #c8781a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: sticky; top: 0; z-index: 99;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; text-decoration: none; color: #2a1a08; }
+    .logo span { color: #c8781a; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: #6b5540; font-weight: 600; font-size: 0.9rem; }
+    .nav-links a:hover { color: #c8781a; }
+    .btn-nav {
+      background: #c8781a; color: #fff !important;
+      padding: 0.5rem 1.3rem; border-radius: 50px;
+      font-weight: 700 !important;
+    }
+    .btn-nav:hover { background: #a05a10 !important; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(to bottom right, #2a1a08, #7a3c18);
+      color: #fff;
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { color: #e8a44a; font-style: italic; }
+    .hero p { font-size: 1.05rem; color: #d4c4a8; max-width: 520px; margin: 0 auto 2rem; line-height: 1.8; }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: #c8781a; color: #fff; }
+    .btn-primary:hover { background: #e8a44a; }
+    .btn-outline { border: 2px solid #d4c4a8; color: #d4c4a8; margin-left: 1rem; }
+    .btn-outline:hover { border-color: #fff; color: #fff; }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: #2a1a08;
+    }
+    .stat { padding: 1.2rem 2.5rem; color: #cbb78a; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+    .stat:last-child { border-right: none; }
+    .stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #e8a44a; }
+    .stat span { font-size: 0.82rem; }
+
+    /* SECTION */
+    section { padding: 4rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 0.8rem; }
+    .label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #c8781a; font-weight: 700; margin-bottom: 0.5rem; }
+    .intro { color: #7a5c40; line-height: 1.8; max-width: 620px; margin-bottom: 2.5rem; }
+
+    /* MISSION GRID */
+    .white-section { background: #fff; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
+    .card {
+      background: #faf6f1;
+      border-left: 3px solid #c8781a;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #a84c2f; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.88rem; color: #7a5c40; line-height: 1.6; }
+
+    /* DOGS */
+    .dog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.2rem; }
+    .dog-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .dog-img {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .dog-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .dog-card:hover .dog-img img { transform: scale(1.05); }
+    .dog-body { padding: 1.2rem; }
+    .dog-badge { display: inline-block; background: #fef3e2; color: #c8781a; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 50px; margin-bottom: 0.6rem; }
+    .dog-body h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .dog-body p { font-size: 0.82rem; color: #7a5c40; margin-bottom: 0.2rem; }
+    .prog-bar { height: 7px; background: #eee; border-radius: 50px; margin: 0.8rem 0 0.3rem; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #c8781a, #e8a44a); border-radius: 50px; }
+    .prog-label { font-size: 0.75rem; color: #7a5c40; display: flex; justify-content: space-between; }
+    .dog-body .btn { width: 100%; text-align: center; margin-top: 0.9rem; padding: 0.55rem; font-size: 0.88rem; }
+
+    /* NUMBERS */
+    .dark-section { background: #2a1a08; color: #fff; }
+    .dark-section h2 { color: #fff; }
+    .dark-section .label { color: #e8a44a; }
+    .num-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; text-align: center; }
+    .num-item .n { display: block; font-family: 'Playfair Display', serif; font-size: 3rem; color: #e8a44a; }
+    .num-item p { color: #cbb78a; font-size: 0.88rem; margin-top: 0.3rem; }
+
+    /* HOW */
+    .how-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .how-card { text-align: center; padding: 1.8rem 1.2rem; border: 1.5px solid #f0e0c8; border-radius: 12px; transition: border-color 0.2s; }
+    .how-card:hover { border-color: #c8781a; }
+    .how-card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .how-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #a84c2f; margin-bottom: 0.5rem; }
+    .how-card p { font-size: 0.83rem; color: #7a5c40; line-height: 1.6; }
+    .how-card a { display: inline-block; margin-top: 0.8rem; color: #c8781a; font-weight: 700; font-size: 0.83rem; text-decoration: none; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #a84c2f, #c8781a);
+      color: #fff; text-align: center;
+      padding: 4.5rem 2rem;
+    }
+    .cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+    .cta p { opacity: 0.9; max-width: 460px; margin: 0 auto 2rem; line-height: 1.7; }
+    .btn-white { background: #fff; color: #a84c2f; font-weight: 700; }
+    .btn-white:hover { background: #faf6f1; }
+
+    /* FOOTER */
+    footer { background: #1a0e04; color: #8a7060; padding: 3rem 2rem 1.5rem; }
+    .foot-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+    footer h4 { color: #e8a44a; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.9rem; }
+    footer p, footer li { font-size: 0.85rem; line-height: 1.8; }
+    footer ul { list-style: none; }
+    footer a { color: #8a7060; text-decoration: none; }
+    footer a:hover { color: #e8a44a; }
+    .foot-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; font-weight: 700; margin-bottom: 0.8rem; }
+    .foot-logo span { color: #c8781a; }
+    .foot-bottom { max-width: 1000px; margin: 2rem auto 0; border-top: 1px solid #2a1a08; padding-top: 1.2rem; font-size: 0.78rem; text-align: center; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .foot-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">  Callejeros <span>de la Calle</span></a>
+  <ul class="nav-links">
+    <li><a href="#chi-siamo">Chi siamo</a></li>
+    <li><a href="#cani">I cagnolini</a></li>
+    <li><a href="#aiutare">Come aiutare</a></li>
+    <li><a href="#dona" class="btn-nav">Dona ora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Dagli una vita.<br><em>Lui ti ha già dato il cuore.</em></h1>
+  <p>Ogni giorno, migliaia di cani randagi cercano una seconda possibilità. Tu puoi fare la differenza: salvataggio, cure veterinarie e amore.</p>
+  <a href="#dona" class="btn btn-primary">Dona ora</a>
+  <a href="#cani" class="btn btn-outline">Conosci i cagnolini</a>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><strong>3.800+</strong><span>cani salvati</span></div>
+  <div class="stat"><strong>142</strong><span>salvati nel 2025</span></div>
+  <div class="stat"><strong>89</strong><span>in affido adesso</span></div>
+  <div class="stat"><strong>620</strong><span>famiglie adottanti</span></div>
+</div>
+
+<!-- MISSIONE -->
+<section class="white-section" id="chi-siamo">
+  <div class="container">
+    <p class="label">Cosa facciamo</p>
+    <h2>Salviamo, curiamo<br>e troviamo una casa.</h2>
+    <p class="intro">I randagi non scelgono di vivere in strada. Noi interveniamo nelle emergenze, coordiniamo reti di accoglienza e finanziamo le cure veterinarie dove servono di più.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon"> </div><h3>Salvataggio urgente</h3><p>Interveniamo rapidamente in caso di pericolo, maltrattamento o abbandono. Ogni ora conta.</p></div>
+      <div class="card"><div class="card-icon"> </div><h3>Cure veterinarie</h3><p>Finanziamo trattamenti, operazioni chirurgiche e riabilitazione per chi ne ha più bisogno.</p></div>
+      <div class="card"><div class="card-icon"> </div><h3>Rete di accoglienza</h3><p>Famiglie che aprono la propria casa temporaneamente affinché nessun cane aspetti in una gabbia.</p></div>
+      <div class="card"><div class="card-icon"> </div><h3>Adozione responsabile</h3><p>Seguiamo l'intero processo: valutazione, accompagnamento e supporto post-adozione.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CANI -->
+<section id="cani">
+  <div class="container">
+    <p class="label">Hanno bisogno di te</p>
+    <h2>I cagnolini che aspettano.</h2>
+    <p class="intro" style="margin-bottom:2rem;">Ogni donazione si traduce in cure concrete e immediate per uno di loro.</p>
+    <div class="dog-grid">
+      <div class="dog-card">
+        <div class="dog-img"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" alt="Canelo, cane randagio con frattura" loading="lazy" /></div>
+        <div class="dog-body">
+          <span class="dog-badge">Urgente</span>
+          <h4>Canelo, 3 anni</h4>
+          <p>📍 Bogotá, Colombia</p>
+          <p>  Frattura alla zampa posteriore</p>
+          <div class="prog-bar"><div class="prog-fill" style="width:38%"></div></div>
+          <div class="prog-label"><span>€420 raccolti</span><span>€1.100 totale</span></div>
+          <a href="#dona" class="btn btn-primary">Aiuta Canelo</a>
+        </div>
+      </div>
+      <div class="dog-card">
+        <div class="dog-img"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="Luna, cane in cura" loading="lazy" /></div>
+        <div class="dog-body">
+          <span class="dog-badge">In cura</span>
+          <h4>Luna, 5 anni</h4>
+          <p>📍 Città del Messico</p>
+          <p>  Leishmaniosi</p>
+          <div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div>
+          <div class="prog-label"><span>€780 raccolti</span><span>€1.200 totale</span></div>
+          <a href="#dona" class="btn btn-primary">Aiuta Luna</a>
+        </div>
+      </div>
+      <div class="dog-card">
+        <div class="dog-img"><img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?w=600&q=80" alt="Bruno, cane che cerca affido" loading="lazy" /></div>
+        <div class="dog-body">
+          <span class="dog-badge">Cerca affido</span>
+          <h4>Bruno, 7 anni</h4>
+          <p>📍 Lima, Perù</p>
+          <p>  Grave denutrizione</p>
+          <div class="prog-bar"><div class="prog-fill" style="width:20%"></div></div>
+          <div class="prog-label"><span>€90 raccolti</span><span>€450 totale</span></div>
+          <a href="#dona" class="btn btn-primary">Aiuta Bruno</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMERI -->
+<section class="dark-section">
+  <div class="container">
+    <p class="label">In numeri</p>
+    <h2>Quello che abbiamo raggiunto insieme.</h2>
+    <div class="num-grid">
+      <div class="num-item"><span class="n">3.800+</span><p>Cani salvati</p></div>
+      <div class="num-item"><span class="n">12.400</span><p>Cure veterinarie</p></div>
+      <div class="num-item"><span class="n">620</span><p>Famiglie adottanti</p></div>
+      <div class="num-item"><span class="n">18</span><p>Paesi in cui operiamo</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COME AIUTARE -->
+<section class="white-section" id="aiutare">
+  <div class="container">
+    <p class="label">Puoi fare la differenza</p>
+    <h2>Tanti modi per aiutare.</h2>
+    <p class="intro">Scegli quello che fa per te — ognuno conta.</p>
+    <div class="how-grid">
+      <div class="how-card"><div class="icon"> </div><h3>Donazione una tantum</h3><p>Un contributo che si trasforma subito in cure per un cagnolino.</p><a href="#dona">Dona ora →</a></div>
+      <div class="how-card"><div class="icon"> </div><h3>Donazione mensile</h3><p>Diventa l'angelo custode dei nostri salvataggi ogni mese.</p><a href="#dona">Diventa socio →</a></div>
+      <div class="how-card"><div class="icon"> </div><h3>Famiglia affidataria</h3><p>Apri la tua casa temporaneamente mentre trova la sua famiglia.</p><a href="#">Scopri di più →</a></div>
+      <div class="how-card"><div class="icon"> </div><h3>Volontariato</h3><p>Trasporti, eventi, social media, cura diretta degli animali.</p><a href="#">Unisciti →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta" id="dona">
+  <h2>Una casa è la sua unica possibilità.<br>Tu puoi renderlo reale.</h2>
+  <p>Ogni euro si trasforma in un'azione concreta e immediata per un cagnolino che ha bisogno di te.</p>
+  <a href="#dona" class="btn btn-white">Dona ora</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="foot-logo">🐾 Callejeros <span>de la Calle</span></div>
+      <p>Fondazione no-profit dedicata al salvataggio e all'adozione di cani randagi in tutto il mondo.</p>
+    </div>
+    <div>
+      <h4>Organizzazione</h4>
+      <ul>
+        <li><a href="#">Chi siamo</a></li>
+        <li><a href="#">Trasparenza</a></li>
+        <li><a href="#">Notizie</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contatti</h4>
+      <p>Via della Solidarietà 12<br>00100 Roma, Italia<br>info@callejerosdelacalle.org</p>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 Callejeros de la Calle · <a href="#">Privacy</a> · <a href="#">Cookie</a></div>
+</footer>
+
+</body>
+</html>
