@@ -329,13 +329,13 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
         <a href="#dona">Dona ora →</a>
       </div>
       <div class="how-card">
-        <div class="icon">📅</div>
+        <div class="icon"></div>
         <h3>Donazione mensile</h3>
         <p>Diventa l'angelo custode dei nostri salvataggi ogni mese.</p>
         <a href="#dona">Diventa socio →</a>
       </div>
       <div class="how-card">
-        <div class="icon">🏡</div>
+        <div class="icon"></div>
         <h3>Famiglia affidataria</h3>
         <p>Apri la tua casa temporaneamente mentre trova la sua famiglia.</p>
         <a href="#contatti">Scopri di più →</a>
