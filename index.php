@@ -1,10 +1,7 @@
 <?php
-// ════════════════════════════════════════════════════════════
-//  index.php — Callejeros de la Calle
-//  Punto d'ingresso principale del sito
-// ════════════════════════════════════════════════════════════
 
-// Messaggio flash dopo redirect da invia.php (donazione)
+
+// Messaggio flash dopo che viene fatta la redirect 
 $flash = $_SESSION['flash'] ?? null;
 if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
 ?>
@@ -18,7 +15,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* ── Stili aggiuntivi specifici di index.php ──────────── */
+    /* ── Stili x index.php ──────────── */
 
     /* Form contatti */
     .form-wrap {
@@ -57,7 +54,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
     }
     .form-group textarea { min-height: 130px; }
 
-    /* Errori inline (gestiti da form.js) */
+    /* Errori inline (form)/
     .campo-errore {
       border-color: #c0392b !important;
       background: #fff5f5 !important;
@@ -70,7 +67,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
       font-weight: 600;
     }
 
-    /* Feedback globale (gestito da form.js) */
+    /* Feedback  */
     .feedback-box {
       display: none;
       align-items: flex-start;
@@ -87,7 +84,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
     .feedback-icon    { font-size: 1.3rem; flex-shrink: 0; }
     .btn-loading      { opacity: 0.7; cursor: not-allowed; }
 
-    /* Flash donazione */
+    /*  donazione */
     .flash-success {
       background: #fff8ee;
       border-left: 4px solid #c8781a;
@@ -98,7 +95,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
       font-size: 0.92rem;
     }
 
-    /* Form donazione inline */
+    /* Form donazione */
     .dona-form {
       display: flex;
       flex-wrap: wrap;
@@ -182,7 +179,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
 </head>
 <body>
 
-<!-- ══ NAV ════════════════════════════════════════════════ -->
+
 <nav>
   <a href="index.php" class="logo"> Callejeros <span>de la Calle</span></a>
   <ul class="nav-links">
@@ -194,7 +191,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </ul>
 </nav>
 
-<!-- ══ HERO ═══════════════════════════════════════════════ -->
+
 <div class="hero">
   <h1>Dagli una vita.<br><em>Lui ti ha già dato il cuore.</em></h1>
   <p>Ogni giorno, migliaia di cani randagi cercano una seconda possibilità. Tu puoi fare la differenza: salvataggio, cure veterinarie e amore.</p>
@@ -202,7 +199,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   <a href="#cani" class="btn btn-outline">Conosci i cagnolini</a>
 </div>
 
-<!-- ══ STATS ═══════════════════════════════════════════════ -->
+
 <div class="stats">
   <div class="stat"><strong>3.800+</strong><span>cani salvati</span></div>
   <div class="stat"><strong>142</strong><span>salvati nel 2025</span></div>
@@ -210,7 +207,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   <div class="stat"><strong>620</strong><span>famiglie adottanti</span></div>
 </div>
 
-<!-- ══ CHI SIAMO ══════════════════════════════════════════ -->
+
 <section class="white-section" id="chi-siamo">
   <div class="container">
     <p class="label">Cosa facciamo</p>
@@ -241,7 +238,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </div>
 </section>
 
-<!-- ══ CANI ═══════════════════════════════════════════════ -->
+
 <section id="cani">
   <div class="container">
     <p class="label">Hanno bisogno di te</p>
@@ -301,7 +298,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </div>
 </section>
 
-<!-- ══ NUMERI ══════════════════════════════════════════════ -->
+
 <section class="dark-section">
   <div class="container">
     <p class="label">In numeri</p>
@@ -315,7 +312,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </div>
 </section>
 
-<!-- ══ COME AIUTARE ════════════════════════════════════════ -->
+
 <section class="white-section" id="aiutare">
   <div class="container">
     <p class="label">Puoi fare la differenza</p>
@@ -350,7 +347,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </div>
 </section>
 
-<!-- ══ DONAZIONE ══════════════════════════════════════════ -->
+<!--DONAZIONE  -->
 <div class="cta" id="dona">
   <div class="container">
 
@@ -393,7 +390,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </div>
 </div>
 
-<!-- ══ CONTATTI ═══════════════════════════════════════════ -->
+<!-- ══ CONTATTI  -->
 <section class="white-section" id="contatti">
   <div class="container">
     <p class="label">Scrivici</p>
@@ -415,7 +412,7 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
         <div class="contact-detail"><span class="icon"></span> emergenze@callejerosdelacalle.org</div>
       </div>
 
-      <!-- Form contatti → mailer.php via AJAX (form.js) -->
+      
       <div class="form-wrap" style="max-width:100%">
 
         <div id="form-feedback" class="feedback-box"></div>
@@ -441,7 +438,6 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </div>
 </section>
 
-<!-- ══ FOOTER ═════════════════════════════════════════════ -->
 <footer>
   <div class="foot-inner">
     <div>
@@ -467,9 +463,9 @@ if (isset($_SESSION['flash'])) unset($_SESSION['flash']);
   </div>
 </footer>
 
-<!-- ══ SCRIPT ════════════════════════════════════════════ -->
+<!-- ══ SCRIPT  -->
 <script>
-  /* Importi rapidi: clicca un pulsante → popola il campo importo */
+  /* Importi rapidi: */
   document.querySelectorAll('.importo-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById('d-importo').value = btn.dataset.val;
